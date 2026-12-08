@@ -1,0 +1,326 @@
+/* ==========================================================
+   Personal Portfolio - style.css
+   Colour theme:
+     Navy  #14213D  (header, nav, headings)
+     Teal  #0F8B8D  (accent, buttons, links)
+     Mist  #F4F7F9  (page background)
+   Font: Poppins (Google Fonts)
+   ========================================================== */
+
+/* Google Font import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Colour variables */
+:root {
+  --navy: #14213D;
+  --teal: #0F8B8D;
+  --teal-dark: #0B6769;
+  --mist: #F4F7F9;
+  --white: #FFFFFF;
+  --text: #1E2A3A;
+}
+
+/* ---------- Base / Reset ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* smooth scrolling */
+  scroll-padding-top: 70px;  /* keeps headings clear of the sticky nav */
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: var(--mist);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--teal);
+}
+
+/* ---------- Header Styles ---------- */
+.site-header {
+  background-color: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.site-header h1 {
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+  color: var(--white);
+}
+
+.tagline {
+  margin: 0;
+  color: #C9D3E3;
+}
+
+/* ---------- Navigation Styles ---------- */
+.main-nav {
+  position: sticky;          /* sticky navigation bar */
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: var(--teal);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.main-nav a {
+  color: var(--white);
+  text-decoration: none;     /* remove underline */
+  padding: 14px 24px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  background-color: var(--teal-dark);
+}
+
+/* ---------- Layout / Box Model ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  margin: 30px 0;
+  padding: 28px;
+  background-color: var(--white);
+  border: 1px solid #D9E1E8;
+  border-left: 5px solid var(--teal);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(20, 33, 61, 0.08);
+}
+
+.section h2 {
+  margin-top: 0;
+}
+
+/* ---------- About Section ---------- */
+.about-grid {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+/* position: relative parent for the absolute badge */
+.profile-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--teal);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);   /* image shadow */
+}
+
+.badge {
+  position: absolute;        /* absolute positioning */
+  bottom: 8px;
+  right: 0;
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+button {
+  display: inline-block;
+  background-color: var(--teal);
+  color: var(--white);
+  padding: 12px 28px;
+  border: 2px solid var(--teal);
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+button:hover {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--teal);
+}
+
+.btn-outline:hover {
+  color: var(--white);
+}
+
+/* ---------- Skills Table Styles ---------- */
+.skills-table {
+  width: 80%;
+  margin: 20px auto;          /* centres the table */
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.skills-table caption {
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 12px 16px;
+  border: 1px solid #C5D0DA;
+}
+
+.skills-table th {
+  background-color: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.skills-table tbody tr:nth-child(even) {
+  background-color: #E8EFF4;   /* alternating rows */
+}
+
+.skills-table tbody tr:hover {
+  background-color: #D3E9EA;
+}
+
+/* ---------- Projects ---------- */
+.project {
+  padding: 16px 0;
+  border-bottom: 1px dashed #C5D0DA;
+}
+
+.project:last-child {
+  border-bottom: none;
+}
+
+.project h3 {
+  margin: 0 0 6px;
+}
+
+/* ---------- Form Styles ---------- */
+.contact-form {
+  max-width: 560px;
+  margin: 0 auto;             /* centres the form */
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin: 14px 0 6px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #A9B7C4;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 3px solid rgba(15, 139, 141, 0.35);
+  border-color: var(--teal);
+}
+
+.contact-form button {
+  margin-top: 20px;
+  align-self: flex-start;
+}
+
+/* ---------- Visual Separators ---------- */
+hr {
+  border: none;
+  border-top: 3px solid var(--teal);
+  width: 60%;
+  margin: 10px auto;
+  opacity: 0.5;
+}
+
+/* ---------- Footer Styles ---------- */
+.site-footer {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: var(--navy);
+  color: #C9D3E3;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Back to Top (position: fixed) ---------- */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 12px 16px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+.back-to-top:hover {
+  background-color: var(--teal);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .about-grid {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .skills-table {
+    width: 100%;
+  }
+
+  .main-nav a {
+    padding: 12px 14px;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
